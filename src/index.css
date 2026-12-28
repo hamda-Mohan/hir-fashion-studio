@@ -1,0 +1,40 @@
+
+@import "tailwindcss";
+
+:root {
+  /* Brand Colors */
+  --color-primary: #1C1C1C;
+  --color-background: #F5F0E8;
+  --color-accent: #B89B72;
+  --color-white: #FFFFFF;
+
+  /* Text Colors */
+  --color-text: #1C1C1C;
+  --color-text-muted: #77736D;
+
+  /* UI Colors */
+  --color-border: #E5DED3;
+  --color-success: #527A60;
+  --color-error: #B84C4C;
+  --color-warning: #C28B42;
+
+  /* Typography */
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Open Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
