@@ -44,7 +44,7 @@ function DashboardLayout({ children }) {
   };
 
   return (
-    <div className="flex min-h-screen bg-[#F5F0E8]">
+    <div className="min-h-screen bg-[#F5F0E8]">
 
       {/* Mobile Overlay */}
       {isSidebarOpen && (
@@ -59,10 +59,10 @@ function DashboardLayout({ children }) {
       {/* Sidebar */}
       <aside
         className={`
-          fixed inset-y-0 left-0 z-50 flex w-64 flex-col
-          bg-[#1C1C1C] px-5 py-7 text-white
+          fixed inset-y-0 left-0 z-50 flex h-dvh w-64 flex-col
+          overflow-hidden bg-[#1C1C1C] px-5 py-7 text-white
           transition-transform duration-300
-          md:static md:translate-x-0 md:shrink-0
+          md:translate-x-0
           ${
             isSidebarOpen
               ? "translate-x-0"
@@ -72,7 +72,7 @@ function DashboardLayout({ children }) {
       >
 
         {/* Brand */}
-        <div className="mb-12 flex items-start justify-between">
+        <div className="mb-12 flex shrink-0 items-start justify-between">
           <div>
             <h1 className="text-xl font-bold tracking-wide">
               HIR
@@ -92,12 +92,12 @@ function DashboardLayout({ children }) {
           </button>
         </div>
 
-        <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-gray-500">
+        <p className="mb-4 shrink-0 text-xs font-semibold uppercase tracking-wider text-gray-500">
           Main Menu
         </p>
 
         {/* Navigation */}
-        <nav className="flex-1 space-y-2">
+        <nav className="min-h-0 flex-1 space-y-2 overflow-y-auto">
           {navigation.map((item) => {
             const Icon = item.icon;
 
@@ -124,7 +124,7 @@ function DashboardLayout({ children }) {
         {/* Logout */}
         <button
           onClick={handleLogout}
-          className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-gray-300 transition hover:bg-white/10 hover:text-white"
+          className="mt-4 flex shrink-0 items-center gap-3 rounded-lg px-4 py-3 text-sm text-gray-300 transition hover:bg-white/10 hover:text-white"
         >
           <LogOut size={19} />
           Logout
@@ -132,10 +132,10 @@ function DashboardLayout({ children }) {
       </aside>
 
       {/* Main Content */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="min-h-screen min-w-0 md:ml-64">
 
         {/* Header */}
-        <header className="flex min-h-20 items-center justify-between gap-3 border-b border-[#E5DED3] bg-white px-4 py-3 sm:px-6 md:px-8">
+        <header className="sticky top-0 z-30 flex min-h-20 items-center justify-between gap-3 border-b border-[#E5DED3] bg-white px-4 py-3 sm:px-6 md:px-8">
 
           <div className="flex min-w-0 items-center gap-3">
 
@@ -171,7 +171,7 @@ function DashboardLayout({ children }) {
         </header>
 
         {/* Page Content */}
-        <main className="min-w-0 flex-1 p-4 sm:p-6 md:p-8">
+        <main className="min-w-0 p-4 sm:p-6 md:p-8">
           {children}
         </main>
 
